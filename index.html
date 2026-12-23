@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-visual="midnight">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+    <meta name="theme-color" content="#07090f" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="description" content="Memorize a maze, then walk it blind. Infinite procedural levels." />
+    <title>INFINITE MAZE</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icons/icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./css/styles.css?v=13" />
+  </head>
+  <body>
+    <div class="atmosphere" aria-hidden="true">
+      <i class="orb orb-a"></i>
+      <i class="orb orb-b"></i>
+      <i class="orb orb-c"></i>
+      <i class="grain"></i>
+    </div>
+
+    <div id="app">
+      <section id="screen-menu" class="screen">
+        <div class="menu-shell">
+          <header class="hero">
+            <img class="crest" src="./icons/menu-crest.jpg" alt="" />
+            <h1>Infinite<br />Maze</h1>
+            <div class="pills">
+              <span title="Best score"><img src="./icons/hud-score.jpg" alt="" /><b id="stat-best">0</b></span>
+              <span title="Highest level"><img src="./icons/hud-level.jpg" alt="" /><b id="stat-level">1</b></span>
+              <span title="Best streak"><img src="./icons/stat-streak.jpg" alt="" /><b id="stat-streak">0</b></span>
+              <span id="daily-status" title="Daily ready"><img src="./icons/mode-daily.jpg" alt="" /></span>
+            </div>
+          </header>
+          <div id="mode-grid" class="mode-grid"></div>
+          <nav class="menu-nav">
+            <button id="btn-stats" class="nav-icon" aria-label="Records" title="Records"><img src="./icons/nav-records.jpg" alt="" /></button>
+            <button id="btn-achs" class="nav-icon" aria-label="Achievements" title="Achievements"><img src="./icons/nav-achs.jpg" alt="" /></button>
+            <button id="btn-settings" class="nav-icon" aria-label="Settings" title="Settings"><img src="./icons/nav-settings.jpg" alt="" /></button>
+          </nav>
+        </div>
+      </section>
+
+      <section id="screen-game" class="screen hidden">
+        <div id="playfield" class="playfield" data-phase="preview">
+          <canvas id="maze" aria-label="Maze playfield"></canvas>
+          <header class="hud">
+            <button id="btn-pause" class="hud-btn" aria-label="Pause">
+              <img id="pause-icon" src="./icons/hud-pause.jpg" alt="" />
+            </button>
+            <div class="hud-chip" id="hud-level-chip" title="Level">
+              <img src="./icons/hud-level.jpg" alt="" />
+              <b id="hud-level">1</b>
+            </div>
+            <div class="hud-chip" title="Moves">
+              <img src="./icons/hud-moves.jpg" alt="" />
+              <b id="hud-moves">0</b>
+            </div>
+            <div class="hud-chip" title="Time">
+              <img src="./icons/hud-time.jpg" alt="" />
+              <b id="hud-timer">0:00</b>
+            </div>
+            <div class="hud-chip" title="Score">
+              <img src="./icons/hud-score.jpg" alt="" />
+              <b id="hud-score">0</b>
+            </div>
+            <button id="btn-quit" class="hud-btn" aria-label="Quit">
+              <img src="./icons/hud-quit.jpg" alt="" />
+            </button>
+          </header>
+          <div id="powerups" class="powerups"></div>
+          <div id="preview-bar" class="preview-bar hidden">
+            <span></span>
+            <em id="preview-text">Memorize</em>
+          </div>
+          <p id="hud-mistakes" class="mistakes hidden">
+            <img src="./icons/hud-mistakes.jpg" alt="" />
+            <b>0</b>
+          </p>
+          <div class="dpad" aria-label="Directional controls">
+            <button data-dir="n" class="d n" aria-label="Up"><img src="./icons/dir-n.jpg" alt="" /></button>
+            <button data-dir="w" class="d w" aria-label="Left"><img src="./icons/dir-w.jpg" alt="" /></button>
+            <button data-dir="e" class="d e" aria-label="Right"><img src="./icons/dir-e.jpg" alt="" /></button>
+            <button data-dir="s" class="d s" aria-label="Down"><img src="./icons/dir-s.jpg" alt="" /></button>
+          </div>
+          <div id="veil" class="veil hidden">The walls are gone. Walk from memory.</div>
+        </div>
+      </section>
+
+      <div id="overlay" class="overlay hidden"></div>
+    </div>
+    <script type="module" src="./js/main.js?v=13"></script>
+  </body>
+</html>

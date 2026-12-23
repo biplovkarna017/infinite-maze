@@ -1,0 +1,11 @@
+{
+  "name": "infinite-maze",
+  "version": "1.0.0",
+  "private": true,
+  "description": "INFINITE MAZE — a memory-based strategy game",
+  "type": "module",
+  "scripts": {
+    "start": "npx --yes serve -l 4173 .",
+    "test": "node --test tests/maze.test.mjs tests/playthrough.test.mjs"
+  }
+}
